@@ -1,0 +1,87 @@
+/* Configuración del Espacio (Fondo negro absoluto) */
+body {
+    background-color: black;
+    margin: 0;
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* El contenedor en cruz para el Prisma Pepper's Ghost */
+.contenedor-holo {
+    position: relative;
+    width: 600px;
+    height: 600px;
+}
+
+/* Estilo base del Núcleo de Jarvis */
+.jarvis-core {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    transition: all 0.4s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Posiciones exactas para el reflejo */
+.top    { top: 0; left: 50%; transform: translateX(-50%) rotate(180deg); }
+.bottom { bottom: 0; left: 50%; transform: translateX(-50%); }
+.left   { left: 0; top: 50%; transform: translateY(-50%) rotate(90deg); }
+.right  { right: 0; top: 50%; transform: translateY(-50%) rotate(-90deg); }
+
+/* --- ESTADOS Y COLORES (Lógica Stark) --- */
+
+/* 1. ESPERANDO (Azul Cian suave) */
+.esperando {
+    background: radial-gradient(circle, #00f2ff 0%, #00444d 70%);
+    box-shadow: 0 0 30px #00f2ff;
+    animation: respirar 3s infinite ease-in-out;
+}
+
+/* 2. ESCUCHANDO (Blanco Eléctrico - Parpadeo) */
+.escuchando {
+    background: radial-gradient(circle, #ffffff 0%, #00f2ff 60%);
+    box-shadow: 0 0 60px #ffffff;
+    animation: vibrar 0.1s infinite;
+}
+
+/* 3. HABLANDO (Azul Intenso con ondas) */
+.hablando {
+    background: radial-gradient(circle, #00f2ff 20%, #001113 80%);
+    box-shadow: 0 0 50px #00f2ff;
+    animation: hablar_pulso 0.5s infinite;
+}
+
+/* 4. ALERTA (Rojo Reactivo) */
+.alerta {
+    background: radial-gradient(circle, #ff0000 10%, #440000 80%);
+    box-shadow: 0 0 50px #ff0000;
+    animation: alerta_flash 0.8s infinite;
+}
+
+/* --- ANIMACIONES (Keyframes) --- */
+@keyframes respirar {
+    0%, 100% { transform: scale(1) translateX(-50%); opacity: 0.7; }
+    50% { transform: scale(1.1) translateX(-50%); opacity: 1; }
+}
+
+@keyframes hablar_pulso {
+    0% { transform: scale(1) translateX(-50%); }
+    50% { transform: scale(1.2) translateX(-50%); box-shadow: 0 0 80px #00f2ff; }
+}
+
+@keyframes alerta_flash {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; transform: scale(1.1) translateX(-50%); }
+}
+
+@keyframes vibrar {
+    0% { margin-left: 2px; }
+    100% { margin-left: -2px; }
+}

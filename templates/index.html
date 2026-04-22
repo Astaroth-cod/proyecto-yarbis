@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>J.A.R.V.I.S. Holographic Interface</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    
+    <div class="contenedor-holo">
+        <div id="jarvis-top" class="jarvis-core top esperando">
+            <div class="ring"></div>
+        </div>
+        <div id="jarvis-bottom" class="jarvis-core bottom esperando">
+            <div class="ring"></div>
+        </div>
+        <div id="jarvis-left" class="jarvis-core left esperando">
+            <div class="ring"></div>
+        </div>
+        <div id="jarvis-right" class="jarvis-core right esperando">
+            <div class="ring"></div>
+        </div>
+    </div>
+
+    <script>
+        // Función de conexión (Sistema Nervioso)
+        async function actualizarInterfaz() {
+            try {
+                const response = await fetch('/api/estado');
+                const data = await response.json();
+                const estado = data.estado;
+
+                // Aplicamos el estado a los 4 núcleos simultáneamente
+                const nucleos = document.querySelectorAll('.jarvis-core');
+                nucleos.forEach(n => {
+                    n.className = `jarvis-core ${n.classList[1]} ${estado}`;
+                });
+            } catch (e) {
+                console.log("Esperando conexión con el núcleo de Python...");
+            }
+        }
+
+        // Consulta cada 100ms para una respuesta instantánea
+        setInterval(actualizarInterfaz, 100);
+    </script>
+</body>
+</html>
